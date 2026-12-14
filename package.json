@@ -1,0 +1,17 @@
+{
+  "name": "oil-control",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OIL CONTROL — Помощник руководителя НГД",
+  "scripts": {
+    "build": "node -e \"console.log('Web assets are in www/')\"",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

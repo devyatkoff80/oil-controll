@@ -1,0 +1,9 @@
+{
+  "appId": "ru.oilcontrol.ngd",
+  "appName": "OIL CONTROL",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}

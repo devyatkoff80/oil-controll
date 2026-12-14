@@ -1,0 +1,6 @@
+НАЧНИТЕ С README_RU.md
+
+Загрузите содержимое этой папки в существующий репозиторий:
+https://github.com/devyatkoff80/OIL-control
+
+После Commit changes откройте Actions и скачайте APK из Artifacts.
