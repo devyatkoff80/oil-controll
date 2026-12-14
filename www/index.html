@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b38"><title>OIL CONTROL 1.3</title>
+<style>
+:root{--bg:#0b1720;--p:#122631;--p2:#183541;--line:#294651;--t:#edf6f7;--m:#9bb2ba;--c:#5dd4df;--g:#32c48d;--y:#f4bd55;--r:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,Arial}header{padding:16px;background:linear-gradient(145deg,#102b38,#174554);position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:12px;background:#1f5964;display:grid;place-items:center;color:var(--c);font-size:23px}.sub,.muted,.small{color:var(--m);font-size:12px}.date{margin-left:auto;text-align:right;font-size:11px;color:#c0d3d8}h1{font-size:22px;margin:14px 0 2px}main{max-width:780px;margin:auto;padding:13px 13px 100px}.filters,.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.filters{margin:12px 0}.field label{display:block;color:var(--m);font-size:10px;margin-bottom:5px;text-transform:uppercase}select,textarea{width:100%;background:#10232d;border:1px solid var(--line);border-radius:10px;color:var(--t);padding:10px;font:inherit}.period{display:flex;gap:6px;margin:10px 0 15px}.period button{flex:1;background:var(--p);color:var(--m);border:1px solid var(--line);border-radius:9px;padding:9px}.period button.active{background:#d8f1f1;color:#12333c}.head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 9px}.head h2{font-size:16px;margin:0}.tag{font-size:10px;color:#a6e5e9;background:#19434d;padding:4px 8px;border-radius:20px}
+
+.filter-caption{font-size:11px;font-weight:750;color:#a6e5e9;letter-spacing:.08em;text-transform:uppercase;margin:5px 0 2px}
+.selection-note{font-size:11px;color:var(--m);padding:0 2px 8px}
+.scope-line{font-size:11px;color:#a6e5e9;margin:0 0 10px;padding:7px 10px;background:#12313c;border:1px solid #28515d;border-radius:9px}
+.menu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.menu-icon{font-size:39px;line-height:1.05;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.menu-title{font-size:15px;line-height:1.2}
+@media(max-width:360px){.menu-icon{font-size:34px}.menu-title{font-size:13px}}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 24px}
+.menu-btn{min-height:112px;padding:18px 12px;border:1px solid #3c6672;border-radius:17px;
+background:linear-gradient(145deg,#244957 0%,#15313d 58%,#102631 100%);color:#f4fbfc;
+font:750 16px/1.25 system-ui,Arial;text-align:center;cursor:pointer;
+box-shadow:inset 0 2px 2px rgba(255,255,255,.13),inset 0 -3px 5px rgba(0,0,0,.35),0 7px 0 #07131a,0 10px 16px rgba(0,0,0,.38);
+text-shadow:0 1px 2px #07131a;transition:transform .12s,box-shadow .12s}
+.menu-btn:active{transform:translateY(5px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3),0 2px 0 #07131a,0 4px 8px rgba(0,0,0,.3)}
+.card,.panel{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.card{color:var(--t);text-align:left;width:100%;font:inherit;cursor:pointer}.card b{display:block;margin:6px 0}.value{font-size:clamp(30px,7vw,42px);font-weight:850;margin:7px 0;color:#ff4545;letter-spacing:-.7px;text-shadow:0 1px 0 #5a1717}.label{font-size:12px;color:var(--m)}.note{font-size:11px;color:var(--m)}.good{color:#ff4545}.warn{color:#ff4545}.bad{color:#ff4545}.progress{height:7px;background:#263f49;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--g)}.panel{margin-top:10px}.rows{display:grid;gap:10px}.rowline{display:flex;justify-content:space-between;gap:12px;font-size:13px}.rowline span:first-child{color:var(--m)}.alert{border-left:4px solid var(--r);background:#2b2228;padding:11px;border-radius:9px;margin:9px 0}.alert.yellow{border-color:var(--y);background:#2b2a22}.view{display:none}.view.active{display:block}.nav{position:fixed;bottom:0;left:0;right:0;background:#0f222c;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:8}.nav button{border:0;background:none;color:var(--m);font-size:10px;display:grid;justify-items:center;gap:3px;padding:3px;min-width:44px}.nav button span{font-size:18px}.nav button.active{color:var(--c)}.action{width:100%;background:#1b5661;color:white;border:1px solid #33737d;border-radius:10px;padding:11px;font-weight:650;margin-top:8px}textarea{min-height:75px;resize:vertical}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--m)}td:last-child,th:last-child{text-align:right}.footer{text-align:center;color:#78939d;font-size:10px;margin:20px 0}@media(min-width:620px){.grid.three{grid-template-columns:repeat(3,1fr)}.menu-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:360px){.menu-grid{gap:10px}.menu-btn{min-height:96px;font-size:14px;padding:14px 8px}}
+</style></head><body>
+<header><div class="brand"><div class="logo">◉</div><div><b>OIL CONTROL</b><div class="sub">Помощник руководителя НГД</div></div><div class="date">DEMO<br><span id="today"></span></div></div><h1 id="pageTitle">Производственный обзор</h1><div class="sub">Оперативная панель предприятия</div></header>
+<main>
+<div id="detailControls" style="display:none">
+<div class="filter-caption">Фильтры показателей</div>
+<div class="filters">
+<div class="field"><label for="enterprise">Предприятие</label><select id="enterprise" onchange="onEnterpriseChange()"><option value="all">Все предприятия</option><option value="north">Предприятие Север</option><option value="south">Предприятие Юг</option></select></div>
+<div class="field"><label for="field">Месторождение</label><select id="field" onchange="updateMetrics()"><option value="all">Все месторождения</option><option value="north_field">Северное</option><option value="central">Центральное</option><option value="south_field">Южное</option></select></div>
+</div>
+<div class="period"><button class="active" data-period="day">Сутки</button><button data-period="month">Месяц</button><button data-period="year">Год</button></div>
+<div class="selection-note" id="selectionNote">Показаны данные по всем предприятиям и месторождениям</div>
+</div>
+
+<section id="overview" class="view active">
+<div class="head"><h2>Выберите раздел</h2><span class="tag">OIL CONTROL</span></div>
+<div class="menu-grid">
+<button class="menu-btn" onclick="go('oil')"><span class="menu-icon">🛢️</span><span class="menu-title">Добыча нефти</span></button>
+<button class="menu-btn" onclick="go('liquid')"><span class="menu-icon">🌊</span><span class="menu-title">Добыча жидкости</span></button>
+<button class="menu-btn" onclick="go('injection')"><span class="menu-icon">💧</span><span class="menu-title">Закачка</span></button>
+<button class="menu-btn" onclick="go('fund')"><span class="menu-icon">🏭</span><span class="menu-title">Фонд скважин</span></button>
+<button class="menu-btn" onclick="go('ndd')"><span class="menu-icon">📊</span><span class="menu-title">НДД</span></button>
+<button class="menu-btn" onclick="go('triz')"><span class="menu-icon">🧭</span><span class="menu-title">ТРИЗ</span></button>
+<button class="menu-btn" onclick="go('other')"><span class="menu-icon">⚙️</span><span class="menu-title">Прочие показатели</span></button>
+<button class="menu-btn" onclick="go('ai')"><span class="menu-icon">✦</span><span class="menu-title">ИИ-аналитик</span></button>
+<button class="menu-btn" onclick="go('control')"><span class="menu-icon">📝</span><span class="menu-title">Контроль и комментарии</span></button>
+</div>
+</section>
+
+<section id="oil" class="view"><div class="scope-line" data-scope>Все предприятия · Все месторождения</div><div class="head"><h2>Добыча нефти</h2><span class="tag">ПЛАН / ФАКТ</span></div><div class="grid"><div class="card"><div class="label">План</div><div class="value">4 208 т</div></div><div class="card"><div class="label">Факт</div><div class="value good">4 199 т</div></div><div class="card"><div class="label">Отклонение</div><div class="value bad">−9 т</div></div><div class="card"><div class="label">Выполнение</div><div class="value warn">99,8%</div><div class="progress"><span style="width:99.8%"></span></div></div></div><div class="panel"><b>Аналитический комментарий</b><p class="muted">Проверить вклад каждого месторождения, динамику фонда и причины отклонения от плана.</p></div></section>
+<section id="liquid" class="view"><div class="scope-line" data-scope>Все предприятия · Все месторождения</div><div class="head"><h2>Добыча жидкости</h2><span class="tag">ПЛАН / ФАКТ</span></div><div class="grid"><div class="card"><div class="label">План</div><div class="value">7 635 т</div></div><div class="card"><div class="label">Факт</div><div class="value good">7 438 т</div></div><div class="card"><div class="label">Отклонение</div><div class="value bad">−197 т</div></div><div class="card"><div class="label">Выполнение</div><div class="value warn">97,4%</div><div class="progress"><span style="width:97.4%;background:var(--y)"></span></div></div></div><div class="panel"><b>Дополнительная аналитика</b><p class="muted">Предусмотреть обводнённость, динамику жидкости и сопоставление с добычей нефти.</p></div></section>
+<section id="injection" class="view"><div class="scope-line" data-scope>Все предприятия · Все месторождения</div><div class="head"><h2>Закачка</h2><span class="tag">ПЛАН / ФАКТ</span></div><div class="grid"><div class="card"><div class="label">План</div><div class="value">7 090 тыс. м³</div></div><div class="card"><div class="label">Факт</div><div class="value good">6 820 тыс. м³</div></div><div class="card"><div class="label">Отклонение</div><div class="value bad">−270 тыс. м³</div></div><div class="card"><div class="label">Выполнение</div><div class="value warn">96,2%</div><div class="progress"><span style="width:96.2%;background:var(--y)"></span></div></div></div><div class="panel"><b>Контроль ППД</b><p class="muted">В следующей версии добавить разрез по системам ППД, кустам и нагнетательным скважинам.</p></div></section>
+<section id="fund" class="view"><div class="scope-line" data-scope>Все предприятия · Все месторождения</div><div class="head"><h2>Фонд скважин</h2><span class="tag">СОСТОЯНИЕ НА ДАТУ</span></div><div class="grid"><div class="card"><div class="label">Действующий</div><div class="value good">1 240</div></div><div class="card"><div class="label">Бездействующий</div><div class="value warn">86</div></div><div class="card"><div class="label">В ремонте</div><div class="value">38</div></div><div class="card"><div class="label">В освоении</div><div class="value">24</div></div></div><div class="panel"><b>Комментарий</b><p class="muted">Фонд показывается как состояние на дату. Важно отслеживать изменение фонда и причины переходов между статусами.</p></div></section>
+<section id="ndd" class="view"><div class="scope-line" data-scope>Все предприятия · Все месторождения</div><div class="head"><h2>НДД</h2><span class="tag">ДОБЫЧА НЕФТИ</span></div><div class="grid"><div class="card"><div class="label">Добыча нефти</div><div class="value">12 450 т</div><div class="note">демонстрационные данные</div></div><div class="card"><div class="label">Фонд скважин</div><div class="value">—</div><div class="note">нет детализации в демо-наборе</div></div></div><div class="panel"><b>Показатели раздела</b><p class="muted">Добыча по скважинам и месторождениям, число действующих скважин, средний дебит, доля в общей добыче и динамика.</p></div></section>
+<section id="triz" class="view"><div class="scope-line" data-scope>Все предприятия · Все месторождения</div><div class="head"><h2>ТРИЗ</h2><span class="tag">ДОБЫЧА НЕФТИ</span></div><div class="grid"><div class="card"><div class="label">Добыча нефти</div><div class="value">8 760 т</div><div class="note">демонстрационные данные</div></div><div class="card"><div class="label">Фонд скважин</div><div class="value">—</div><div class="note">нет детализации в демо-наборе</div></div></div><div class="panel"><b>Показатели раздела</b><p class="muted">Добыча по скважинам и месторождениям, число действующих скважин, средний дебит, доля в общей добыче и динамика.</p></div></section>
+<section id="other" class="view"><div class="scope-line" data-scope>Все предприятия · Все месторождения</div><div class="head"><h2>Прочие показатели</h2><span class="tag">НЭК / ГТМ</span></div><div class="grid"><div class="card"><div class="label">Скважины с НЭК</div><div class="value bad">17</div></div><div class="card"><div class="label">Остановочный дебит нефти</div><div class="value bad">42,6 т/сут</div></div><div class="card"><div class="label">Остановочный дебит жидкости</div><div class="value">126 т/сут</div></div><div class="card"><div class="label">Выполнение ГТМ</div><div class="value warn">81,3%</div><div class="note">39 из 48</div></div></div><div class="panel"><b>Скважины с негерметичностью колонн</b><table><tr><th>Скважина</th><th>Нефть</th><th>Жидкость</th></tr><tr><td>101</td><td>5,2</td><td>18,4</td></tr><tr><td>205</td><td>3,8</td><td>12,1</td></tr><tr><td>317</td><td>4,6</td><td>15,8</td></tr><tr><td>422</td><td>2,9</td><td>9,7</td></tr></table><div class="small">Дебиты в т/сут. Значения условные.</div></div><div class="panel"><b>Геолого-технические мероприятия</b><div class="rows" style="margin-top:10px"><div class="rowline"><span>План</span><strong>48</strong></div><div class="rowline"><span>Факт</span><strong>39</strong></div><div class="rowline"><span>Выполнение</span><strong class="warn">81,3%</strong></div><div class="progress"><span style="width:81.3%;background:var(--y)"></span></div></div></div></section>
+<section id="ai" class="view"><div class="head"><h2>ИИ-аналитик</h2><span class="tag">DEMO</span></div><div class="panel"><b>✦ OIL AI ANALYST</b><p class="muted">Демонстрационные рекомендации на основе встроенных правил, не подключённая языковая модель.</p><div class="alert"><b>Приоритет: добыча нефти</b><div class="muted">Проверить вклад месторождений, простои фонда и выполнение ГТМ.</div></div><textarea id="question" placeholder="Задайте вопрос аналитику..."></textarea><button class="action" onclick="ask()">Сформировать ответ</button><div id="answer" class="panel" style="display:none"></div></div></section>
+<section id="control" class="view"><div class="head"><h2>Контроль и комментарии</h2><span class="tag">ЛОКАЛЬНО</span></div><div class="panel"><b>Комментарий руководителя</b><p class="muted">Заметки сохраняются в браузере на этом устройстве.</p><textarea id="comment" placeholder="Комментарий или поручение..."></textarea><button class="action" onclick="save()">Сохранить</button><div id="saved"></div></div></section>
+<div class="footer">OIL CONTROL 1.3 · Синтетические данные · Не для производственных решений</div>
+</main>
+<nav class="nav"><button class="active" data-id="overview"><span>▦</span>Меню</button><button data-id="oil"><span>🛢️</span>Нефть</button><button data-id="liquid"><span>🌊</span>Жидкость</button><button data-id="injection"><span>💧</span>Закачка</button><button data-id="fund"><span>🏭</span>Фонд</button><button data-id="other"><span>▦</span>Прочее</button><button data-id="ai"><span>✦</span>ИИ</button></nav>
+<script>
+const names={overview:"Производственный обзор",oil:"Добыча нефти",liquid:"Добыча жидкости",injection:"Закачка",fund:"Фонд скважин",ndd:"НДД",triz:"ТРИЗ",other:"Прочие показатели",ai:"ИИ-аналитик",control:"Контроль"};
+function go(id){
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.id===id));
+  document.getElementById("pageTitle").textContent=names[id];
+  document.getElementById("detailControls").style.display=(id==="overview"||id==="ai"||id==="control")?"none":"block";
+  if(!["overview","ai","control"].includes(id))updateMetrics();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.id));
+const fieldOptions = {
+  all:[["all","Все месторождения"],["north_field","Северное"],["central","Центральное"],["south_field","Южное"]],
+  north:[["all","Все месторождения"],["north_field","Северное"],["central","Центральное"]],
+  south:[["all","Все месторождения"],["central","Центральное"],["south_field","Южное"]]
+};
+function onEnterpriseChange(){
+  const enterprise=document.getElementById("enterprise").value;
+  const field=document.getElementById("field");
+  field.innerHTML=fieldOptions[enterprise].map(([v,t])=>`<option value="${v}">${t}</option>`).join("");
+  updateMetrics();
+}
+function scopeText(){
+  const e=document.getElementById("enterprise"), f=document.getElementById("field");
+  return e.options[e.selectedIndex].text+" · "+f.options[f.selectedIndex].text;
+}
+function updateMetrics(){
+  const e=document.getElementById("enterprise").value;
+  const f=document.getElementById("field").value;
+  // Демонстрационные коэффициенты: разные срезы показывают разные условные значения.
+  const enterpriseFactor={all:1,north:0.57,south:0.43}[e];
+  const fieldFactor={all:1,north_field:0.56,central:0.29,south_field:0.43}[f];
+  let factor=(e==="all"&&f==="all")?1:(e==="all"?fieldFactor:(f==="all"?enterpriseFactor:fieldFactor));
+  document.querySelectorAll(".view [data-original]").forEach(el=>{
+    const original=el.dataset.original;
+    if(original==="—" || original.includes("%")){el.textContent=original;return;}
+    const match=original.match(/-?[0-9][0-9\s]*(?:[,.][0-9]+)?/);
+    if(!match){el.textContent=original;return;}
+    const raw=Number(match[0].replace(/\s/g,"").replace(",","."));
+    const scaled=raw*factor;
+    const decimals=/[,.][0-9]+/.test(match[0])?1:0;
+    const formatted=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:decimals,minimumFractionDigits:decimals}).format(scaled);
+    el.textContent=original.replace(match[0],formatted);
+  });
+  document.querySelectorAll("[data-scope]").forEach(el=>el.textContent=scopeText());
+  document.getElementById("selectionNote").textContent="Выбрано: "+scopeText()+". Показатели пересчитаны по демонстрационному набору.";
+}
+document.querySelectorAll(".view .value").forEach(el=>el.dataset.original=el.textContent.trim());
+document.querySelectorAll(".period button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".period button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  updateMetrics();
+});
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function ask(){let q=document.getElementById("question").value.trim(),a=document.getElementById("answer");a.style.display="block";a.innerHTML=q?"<b>Демонстрационный анализ</b><p>Запрос: "+esc(q)+"</p><p>Проверьте распределение отклонений по месторождениям, простои фонда и статус ГТМ. Причины не считаются установленными без первичных данных.</p>":"Введите вопрос."}
+function save(){let t=document.getElementById("comment").value.trim();if(!t)return;let a=JSON.parse(localStorage.getItem("oilNotes")||"[]");a.unshift({t,d:new Date().toLocaleString("ru-RU")});localStorage.setItem("oilNotes",JSON.stringify(a));document.getElementById("comment").value="";showNotes()}
+function showNotes(){let a=JSON.parse(localStorage.getItem("oilNotes")||"[]");document.getElementById("saved").innerHTML=a.map(x=>'<div class="panel"><div class="small">'+esc(x.d)+'</div>'+esc(x.t)+'</div>').join("")}
+document.getElementById("today").textContent=new Date().toLocaleDateString("ru-RU");showNotes();
+</script></body></html>
